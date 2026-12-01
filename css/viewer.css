@@ -1,0 +1,159 @@
+/* 3D stage, the floating part labels and the click-to-inspect tooltip. */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.stage canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.stage canvas.is-over-part {
+  cursor: pointer;
+}
+
+.no-webgl .stage {
+  display: none;
+}
+
+/* Part labels */
+
+.part-labels {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.part-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Leader line */
+.part-label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 1px;
+  background: var(--color-text);
+  transform: rotate(-40deg);
+  transform-origin: 0 0;
+}
+
+/* Anchor dot */
+.part-label i {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+html.night .part-label i {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.part-label span {
+  position: absolute;
+  left: 26px;
+  top: -40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.25);
+  font: 500 13px var(--font-sans);
+  white-space: nowrap;
+}
+
+.part-label b {
+  color: var(--color-accent);
+  font: 500 12px var(--font-mono);
+}
+
+.part-label em {
+  color: var(--color-muted);
+  font-style: normal;
+}
+
+/* Tooltip */
+
+.part-tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  min-width: 200px;
+  max-width: 280px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 16px)) scale(0.96);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.part-tooltip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 16px));
+}
+
+.part-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  transform: rotate(45deg);
+}
+
+.part-tooltip b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.part-tooltip p {
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.part-tooltip small {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-accent);
+  font: 500 11.5px var(--font-mono);
+}
